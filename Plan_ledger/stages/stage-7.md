@@ -3,7 +3,7 @@
 The ledger stays ACTIVE while the build runs. Messages from the build lane are logged in the ledger's
 Coordination log (timestamp, one-line gist, spec line cited), never relayed into owner-facing messages.
 
-**Routing a build question:**
+**Routing a build question** (first, in every case, an agent searches the ledger for it, `SKILL.md` "Cold-start / resume"):
 - Answerable from the spec by line reference → answer with the line reference and nothing else; if the
   builder could not find it, that is a spec defect: fix the spec wording so the next reader finds it.
 - A genuine spec gap that does NOT change a mechanism class → resolve, add a `[DERIVED]` or

@@ -70,6 +70,16 @@ class TestCompact(Base):
     def test_compact(self):
         self.check_compact_like({"source": "compact", "session_id": "s1", "cwd": self.home})
 
+    def test_active_ledger_line(self):
+        plans = os.path.join(self.home, ".claude", "plans")
+        os.makedirs(plans)
+        ledger = os.path.join(plans, "x-LEDGER.md")
+        with open(ledger, "w") as f:
+            f.write("status: ACTIVE\n")
+        out = self.run_hook({"source": "compact", "session_id": "s1", "cwd": self.home})
+        self.assertIn("6. ACTIVE plan_ledger run(s): " + ledger + ".", out)
+        self.assertIn("Do not read the ledger whole", out)
+
     def test_source_absent(self):
         self.check_compact_like({"session_id": "s1", "cwd": self.home})
 

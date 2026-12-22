@@ -28,9 +28,7 @@ both. A fifth: the owner described how a mechanism worked, as a question; the pl
 
 ## Cold-start / resume
 
-The ledger is the state; the session is not. On invocation, or after any compaction: read the ledger IN
-FULL, quote the Secret token on its last line (a plain body line, not a heading) in your first message, and continue from `Open forks`. The ledger's `mode:` line says which mode the run uses (see "Cascade mode" for an invocation that names the other mode). If the ledger is
-stale relative to the conversation, reconcile from the transcript by quotation, never from memory.
+The ledger is the state; the session is not. You, the planner, do not read the ledger whole: it can grow very large, and agents search it as needed. On invocation, or after any compaction, have an agent search it for its header lines (`mode:` among them), its last Decisions log entry and everything still open or awaiting something, in any section (a targeted read does for the header lines), and continue from those open items. The `mode:` line says which mode the run uses (see "Cascade mode" for an invocation that names the other mode). Throughout the run, in both modes, when you need something the ledger recorded earlier, and always before you answer a builder or ask the owner anything, an agent first searches the whole ledger for it. Every such search is done by an ordinary read-only agent, its model stated with a reason: it gets `stages/common.md`, your question and the ledger's path, and returns as its findings the matching lines quoted with their section (a Changelog line marked superseded), or what it searched for and that it found none. If the ledger is stale relative to the conversation, reconcile from the transcript by quotation, never from memory, finding the ledger's lines the same way.
 
 ## Loop
 
@@ -108,7 +106,7 @@ Skip the rest of this section in normal mode; plan-ledger then behaves exactly a
 
 Purpose: a few owner rules, stated once in a principles sheet, settle most fine-grained decisions. The planner derives each design line from a rule and cites it (that records where the line came from), a cold agent checks each line (`stages/review-order.md`), three cold judges settle the non-obvious ones by majority, and only what the rules cannot settle goes to the owner, in one batch per level; each topic, and each builder question no spec line answers, starts with the picture check (`stages/cascade-method.md` "The picture check"). The principles are a test an answer must pass, never a justification for the answer, and a cited rule never makes the answer pass. Definitions and procedures: `stages/cascade-method.md`.
 
-Cold-start in this mode: also read the principles sheet in full and the ledger's Cascade block; resume from Open forks, the Cascade block and the open Owner questions.
+Cold-start in this mode: the resume search of "Cold-start / resume" also returns the Cascade block's `principles sheet:` and `levels` lines; read that principles sheet in full, and resume from Open forks, the open items of the Cascade block and the open Owner questions, never by reading the ledger whole.
 
 | plan-ledger stage | reads |
 |---|---|

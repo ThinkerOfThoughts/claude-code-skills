@@ -129,7 +129,8 @@ def main() -> int:
         lines.append(
             "6. ACTIVE plan_ledger run(s): "
             + ", ".join(active)
-            + ". Re-invoke the plan-ledger skill and read the ledger IN FULL; quote the Secret token on its last line."
+            + ". Re-invoke the plan-ledger skill. Do not read the ledger whole: have an agent search it for its mode line "
+            "and open items, and again before you answer a builder or ask the owner anything."
         )
     else:
         lines.append("6. No active plan_ledger run found.")
