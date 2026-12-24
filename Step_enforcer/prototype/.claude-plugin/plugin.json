@@ -1,0 +1,5 @@
+{
+  "name": "step-flow",
+  "version": "0.1.0",
+  "description": "Throwaway test mod: a three step agent flow with a question, a gate and saved state."
+}
