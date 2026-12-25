@@ -1,0 +1,5 @@
+{
+  "name": "step-flow-local",
+  "owner": { "name": "local" },
+  "plugins": [{ "name": "step-flow", "source": "./", "description": "Throwaway test mod." }]
+}
